@@ -108,20 +108,7 @@ For structural system components, service entries, and network interfaces to rel
 
 ```powershell
 Restart-Computer
-
 ```
-
-### Step 4: Run Post-Hardening Compliance Audit
-
-After rebooting, re-verify the active configuration states using an administrative shell:
-
-```powershell
-.\SecurityAssessment.ps1
-
-```
-
-All targets should now register as **`COMPLIANT`**.
-
 ---
 
 ## 📂 Project Structure
@@ -181,81 +168,5 @@ The codebase utilizes standard testing logic to evaluate structural configuratio
 ```powershell
 # Run localized linting tests manually using PSScriptAnalyzer
 Invoke-ScriptAnalyzer -Path .\scripts\
-
-```
-
----
-
-## 🔍 Troubleshooting
-
-### Issue: Script Execution is Blocked by System Group Policy
-
-* **Cause:** Restricted script policies are preventing local execution.
-* **Resolution:** Force a process-level bypass in your current administrative terminal window before executing scripts:
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-
-```
-
-
-
-### Issue: Access Denied / Critical Registry Failures
-
-* **Cause:** Script was executed from a standard, unprivileged user terminal context.
-* **Resolution:** Right-click the PowerShell application icon and select **Run as Administrator** to obtain an elevated token before executing scripts.
-
----
-
-## 📈 Performance Optimization
-
-* **Minimizing Structural Impact:** All registry changes leverage direct .NET providers to avoid heavy system calls.
-* **Optimized Event Log Operations:** Event logs are size-capped at `256MB` to avoid performance degradation while maintaining adequate storage for retrospective analysis.
-
----
-
-## 🗺️ Future Enhancements / Roadmap
-
-* [ ] **Phase 2 Implementation:** Build structural backup scripts to dynamically restore default Windows values.
-* [ ] **SIEM Log Forwarding:** Create centralized mapping components to ship transcript data directly into Splunk/ELK frameworks.
-* [ ] **Active Directory Integration:** Convert script logic into functional Domain Controller Group Policy Objects (GPOs).
-
----
-
-## 🤝 Contributing
-
-Contributions are highly valued. To contribute to this project, follow this workflow:
-
-1. Fork the security project repository.
-2. Create your localized feature branch: `git checkout -b feature/AdvancedHardening`
-3. Commit your configuration updates: `git commit -m "Added Advanced Firewall Protections"`
-4. Push adjustments to the remote tracking branch: `git push origin feature/AdvancedHardening`
-5. Open a professional GitHub Pull Request (PR) for review.
-
----
-
-## 🎨 Code Style Guidelines
-
-* Maintain consistent capitalization for native PowerShell cmdlets (e.g., use `Get-ItemProperty`, not `get-itemproperty`).
-* Use explicit pipeline variables rather than position-dependent shorthand arguments.
-* Document every functional extension block using comment-based help syntax.
-
----
-
-## 💻 Git Workflow
-
-* Main branch code updates must maintain structural alignment with production-grade baselines.
-* Maintain atomic commit histories (ensure one functional change per commit to allow easy tracking and rollbacks).
-
----
-
-
-
-## ⭐ Star the Repository
-
-If this framework helped you build your portfolio or understand Windows security baseline fundamentals, please give the project a star! It helps other defenders discover the framework.
-
-Thank you for contributing to open-source defense!
-
-```
 
 ```
